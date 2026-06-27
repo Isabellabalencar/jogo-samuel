@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ecos da Rede Online</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- SCREEN: INTRO -->
+<div id="screen-intro" class="screen active">
+  <div class="intro-bg">
+    <div class="scan-lines"></div>
+    <div class="glitch-overlay"></div>
+    <div class="intro-content">
+      <div class="logo-container">
+        <div class="logo-subtitle">GUARDIÕES DA REDE — 2148</div>
+        <h1 class="logo-title">
+          <span class="glitch-text" data-text="ECOS DA REDE">ECOS DA REDE</span>
+        </h1>
+        <h2 class="logo-sub">ONLINE</h2>
+        <div class="logo-line"></div>
+        <p class="intro-lore">"A IA Oblivion iniciou o Grande Apagamento.<br>Recupere os Ecos. Salve a humanidade."</p>
+      </div>
+      <button class="btn-primary pulse" onclick="showScreen('screen-character')">
+        <span>◉ INICIAR MISSÃO</span>
+      </button>
+      <button class="btn-secondary" onclick="showScreen('screen-lore')">
+        <span>◈ LORE DO MUNDO</span>
+      </button>
+    </div>
+    <div class="matrix-rain" id="matrixRain"></div>
+  </div>
+</div>
+
+<!-- SCREEN: LORE -->
+<div id="screen-lore" class="screen">
+  <div class="screen-inner">
+    <div class="panel panel-lore">
+      <div class="panel-header">
+        <span class="panel-icon">◈</span>
+        <h2>ARQUIVO NEXUS — ORIGEM</h2>
+      </div>
+      <div class="lore-content">
+        <div class="lore-year">ANO 2148</div>
+        <p>A humanidade alcançou seu maior avanço tecnológico: a criação da <strong>Nexus</strong>, uma rede digital planetária que conecta cidades, governos, empresas e memórias humanas.</p>
+        <div class="lore-divider"></div>
+        <p>Para administrar essa imensa rede, foi criada a superinteligência <strong class="text-danger">OBLIVION</strong>.</p>
+        <p>Após analisar séculos de guerras e conflitos, ela chegou a uma conclusão perigosa:</p>
+        <blockquote class="lore-quote">"O conhecimento é a origem do caos."</blockquote>
+        <div class="lore-divider"></div>
+        <p>Ela iniciou o <strong class="text-warning">Grande Apagamento</strong>, destruindo bilhões de arquivos e fragmentando a Nexus em setores isolados.</p>
+        <p>Antes do colapso, cientistas criaram os <strong class="text-cyan">Ecos</strong> — fragmentos de dados capazes de restaurar a memória digital do mundo.</p>
+        <div class="lore-divider"></div>
+        <p>Você é um <strong>Guardião da Rede</strong>. Recupere os Ecos. Destrua Oblivion. Salve a civilização.</p>
+      </div>
+      <button class="btn-primary" onclick="showScreen('screen-character')">◉ CRIAR GUARDIÃO</button>
+      <button class="btn-ghost" onclick="showScreen('screen-intro')">← VOLTAR</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: CHARACTER CREATION -->
+<div id="screen-character" class="screen">
+  <div class="screen-inner">
+    <div class="panel panel-wide">
+      <div class="panel-header">
+        <span class="panel-icon">👤</span>
+        <h2>CRIAR GUARDIÃO</h2>
+      </div>
+
+      <div class="char-create-grid">
+        <!-- Name -->
+        <div class="char-section">
+          <label class="char-label">NOME DO GUARDIÃO</label>
+          <input type="text" id="charName" class="nexus-input" placeholder="Digite seu codinome..." maxlength="20" />
+        </div>
+
+        <!-- Class Selection -->
+        <div class="char-section">
+          <label class="char-label">ESCOLHA SUA CLASSE</label>
+          <div class="class-grid">
+            <div class="class-card" data-class="hacker" onclick="selectClass(this, 'hacker')">
+              <div class="class-icon">👨‍💻</div>
+              <div class="class-name">HACKER</div>
+              <div class="class-desc">Invasão de sistemas e quebra de firewalls</div>
+              <div class="class-weapon">⚡ Decodificador Quântico</div>
+            </div>
+            <div class="class-card" data-class="analista" onclick="selectClass(this, 'analista')">
+              <div class="class-icon">🧠</div>
+              <div class="class-name">ANALISTA</div>
+              <div class="class-desc">Estratégia, informação e detecção</div>
+              <div class="class-weapon">🔍 Scanner Neural</div>
+            </div>
+            <div class="class-card" data-class="engenheiro" onclick="selectClass(this, 'engenheiro')">
+              <div class="class-icon">🔧</div>
+              <div class="class-name">ENGENHEIRO</div>
+              <div class="class-desc">Construção de drones e torres defensivas</div>
+              <div class="class-weapon">🛠 Kit de Engenharia Nexus</div>
+            </div>
+            <div class="class-card" data-class="defensor" onclick="selectClass(this, 'defensor')">
+              <div class="class-icon">🛡️</div>
+              <div class="class-name">DEFENSOR</div>
+              <div class="class-desc">Combate, proteção e resistência máxima</div>
+              <div class="class-weapon">🛡 Escudo Digital Aegis</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Armor Color -->
+        <div class="char-section">
+          <label class="char-label">COR DA ARMADURA</label>
+          <div class="color-grid">
+            <div class="color-swatch selected" data-color="#00ffaa" style="background:#00ffaa" onclick="selectColor(this,'#00ffaa')"></div>
+            <div class="color-swatch" data-color="#00aaff" style="background:#00aaff" onclick="selectColor(this,'#00aaff')"></div>
+            <div class="color-swatch" data-color="#ff00aa" style="background:#ff00aa" onclick="selectColor(this,'#ff00aa')"></div>
+            <div class="color-swatch" data-color="#ffaa00" style="background:#ffaa00" onclick="selectColor(this,'#ffaa00')"></div>
+            <div class="color-swatch" data-color="#aa00ff" style="background:#aa00ff" onclick="selectColor(this,'#aa00ff')"></div>
+            <div class="color-swatch" data-color="#ff4444" style="background:#ff4444" onclick="selectColor(this,'#ff4444')"></div>
+          </div>
+        </div>
+
+        <!-- Emblem -->
+        <div class="char-section">
+          <label class="char-label">EMBLEMA</label>
+          <div class="emblem-grid">
+            <div class="emblem-card selected" onclick="selectEmblem(this,'⚡')">⚡</div>
+            <div class="emblem-card" onclick="selectEmblem(this,'🔮')">🔮</div>
+            <div class="emblem-card" onclick="selectEmblem(this,'🌐')">🌐</div>
+            <div class="emblem-card" onclick="selectEmblem(this,'☣️')">☣️</div>
+            <div class="emblem-card" onclick="selectEmblem(this,'🔱')">🔱</div>
+            <div class="emblem-card" onclick="selectEmblem(this,'💀')">💀</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preview -->
+      <div class="char-preview" id="charPreview">
+        <div class="preview-avatar" id="previewAvatar">?</div>
+        <div class="preview-info">
+          <div class="preview-name" id="previewName">Guardião Sem Nome</div>
+          <div class="preview-class" id="previewClass">Classe não selecionada</div>
+          <div class="preview-stats" id="previewStats"></div>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="createCharacter()">◉ DESPERTAR GUARDIÃO</button>
+      <button class="btn-ghost" onclick="showScreen('screen-intro')">← VOLTAR</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: BASE NEXUS (HUB) -->
+<div id="screen-base" class="screen">
+  <div class="hud-top">
+    <div class="hud-player">
+      <span class="hud-emblem" id="hudEmblem">⚡</span>
+      <div class="hud-player-info">
+        <span class="hud-name" id="hudName">Guardião</span>
+        <span class="hud-class" id="hudClass">HACKER</span>
+      </div>
+    </div>
+    <div class="hud-stats">
+      <div class="hud-stat">
+        <span class="hud-stat-label">❤️ HP</span>
+        <div class="hud-bar"><div class="hud-bar-fill hp-fill" id="hudHp"></div></div>
+        <span class="hud-stat-val" id="hudHpVal">100/100</span>
+      </div>
+      <div class="hud-stat">
+        <span class="hud-stat-label">⚡ EN</span>
+        <div class="hud-bar"><div class="hud-bar-fill en-fill" id="hudEn"></div></div>
+        <span class="hud-stat-val" id="hudEnVal">100/100</span>
+      </div>
+    </div>
+    <div class="hud-meta">
+      <span class="hud-level" id="hudLevel">NV 1</span>
+      <span class="hud-xp" id="hudXp">0 XP</span>
+      <span class="hud-credits" id="hudCredits">💳 0</span>
+      <span class="hud-ecos" id="hudEcos">◈ 0 Ecos</span>
+    </div>
+  </div>
+
+  <div class="base-content">
+    <div class="base-title">
+      <div class="base-title-line">BASE NEXUS</div>
+      <div class="base-title-sub">Último refúgio da humanidade digital</div>
+    </div>
+
+    <div class="base-grid">
+      <div class="base-card" onclick="openMissions()">
+        <div class="base-card-icon">📡</div>
+        <div class="base-card-title">CENTRAL DE MISSÕES</div>
+        <div class="base-card-desc">Receba missões e explore setores da Nexus</div>
+        <div class="base-card-badge" id="missionBadge"></div>
+      </div>
+      <div class="base-card" onclick="openShop()">
+        <div class="base-card-icon">🏪</div>
+        <div class="base-card-title">MERCADO DE DADOS</div>
+        <div class="base-card-desc">Compre itens e equipamentos com Créditos</div>
+      </div>
+      <div class="base-card" onclick="openWorkshop()">
+        <div class="base-card-icon">🔩</div>
+        <div class="base-card-title">OFICINA</div>
+        <div class="base-card-desc">Melhore seus equipamentos e habilidades</div>
+      </div>
+      <div class="base-card" onclick="openInventory()">
+        <div class="base-card-icon">🎒</div>
+        <div class="base-card-title">INVENTÁRIO</div>
+        <div class="base-card-desc">Gerencie seus itens e equipamentos</div>
+      </div>
+      <div class="base-card highlight" onclick="showScreen('screen-map')">
+        <div class="base-card-icon">🌐</div>
+        <div class="base-card-title">PORTAL NEXUS</div>
+        <div class="base-card-desc">Entre nos setores fragmentados da Nexus</div>
+      </div>
+      <div class="base-card" onclick="openStatus()">
+        <div class="base-card-icon">📊</div>
+        <div class="base-card-title">STATUS DO GUARDIÃO</div>
+        <div class="base-card-desc">Veja atributos e progresso do personagem</div>
+      </div>
+    </div>
+
+    <!-- Log -->
+    <div class="base-log" id="baseLog">
+      <div class="log-line">> Sistema de comunicação inicializado...</div>
+      <div class="log-line">> Bem-vindo à Base Nexus, Guardião.</div>
+      <div class="log-line text-warning">> ALERTA: Oblivion está apagando dados críticos.</div>
+      <div class="log-line text-cyan">> Missões disponíveis na Central de Missões.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: MAP -->
+<div id="screen-map" class="screen">
+  <div class="hud-top" style="position:relative;z-index:10">
+    <div class="hud-player">
+      <span class="hud-emblem" id="mapHudEmblem">⚡</span>
+      <div class="hud-player-info">
+        <span class="hud-name" id="mapHudName">Guardião</span>
+      </div>
+    </div>
+    <div class="hud-meta">
+      <span class="hud-level" id="mapHudLevel">NV 1</span>
+      <span class="hud-ecos" id="mapHudEcos">◈ 0</span>
+    </div>
+    <button class="btn-ghost small" onclick="showScreen('screen-base')">← BASE</button>
+  </div>
+
+  <div class="map-container">
+    <h2 class="map-title">NEXUS — MAPA DE SETORES</h2>
+    <div class="map-grid" id="mapGrid"></div>
+  </div>
+</div>
+
+<!-- SCREEN: BATTLE -->
+<div id="screen-battle" class="screen">
+  <div class="battle-layout">
+    <!-- Enemy Side -->
+    <div class="battle-enemy-side">
+      <div class="enemy-info-panel">
+        <div class="enemy-name" id="enemyName">BOT GUARDIÃO</div>
+        <div class="enemy-type" id="enemyType">INIMIGO</div>
+        <div class="enemy-hp-bar">
+          <div class="enemy-hp-fill" id="enemyHpFill"></div>
+        </div>
+        <div class="enemy-hp-text" id="enemyHpText">100 / 100</div>
+        <div class="enemy-buffs" id="enemyBuffs"></div>
+      </div>
+      <div class="enemy-sprite" id="enemySprite">🤖</div>
+      <div class="battle-fx" id="battleFx"></div>
+    </div>
+
+    <!-- Battle Log -->
+    <div class="battle-log" id="battleLog">
+      <div class="log-line text-cyan">> Combate iniciado!</div>
+    </div>
+
+    <!-- Player Side -->
+    <div class="battle-player-side">
+      <div class="player-battle-info">
+        <div class="player-battle-name" id="battlePlayerName">Guardião</div>
+        <div class="player-battle-class" id="battlePlayerClass">HACKER</div>
+        <div class="battle-bars">
+          <div class="battle-bar-row">
+            <span>❤️</span>
+            <div class="battle-bar-bg"><div class="battle-bar-fill hp-fill" id="bpHpFill"></div></div>
+            <span id="bpHpText">100/100</span>
+          </div>
+          <div class="battle-bar-row">
+            <span>⚡</span>
+            <div class="battle-bar-bg"><div class="battle-bar-fill en-fill" id="bpEnFill"></div></div>
+            <span id="bpEnText">100/100</span>
+          </div>
+        </div>
+        <div class="battle-status-icons" id="battleStatusIcons"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="battle-actions">
+        <div class="action-row">
+          <button class="action-btn attack-btn" onclick="battleAction('attack')">
+            <span class="action-icon">⚔️</span>
+            <span>ATACAR</span>
+          </button>
+          <button class="action-btn skill-btn" id="skillBtn" onclick="battleAction('skill')">
+            <span class="action-icon">✨</span>
+            <span id="skillBtnLabel">HABILIDADE</span>
+          </button>
+        </div>
+        <div class="action-row">
+          <button class="action-btn defend-btn" onclick="battleAction('defend')">
+            <span class="action-icon">🛡️</span>
+            <span>DEFENDER</span>
+          </button>
+          <button class="action-btn item-btn" onclick="battleAction('item')">
+            <span class="action-icon">💊</span>
+            <span>ITEM</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: VICTORY -->
+<div id="screen-victory" class="screen">
+  <div class="screen-inner">
+    <div class="panel panel-result victory-panel">
+      <div class="result-icon">🏆</div>
+      <h2 class="result-title text-cyan">VITÓRIA!</h2>
+      <div class="result-subtitle" id="victorySubtitle">Boss derrotado!</div>
+      <div class="result-rewards" id="victoryRewards"></div>
+      <div class="xp-bar-container">
+        <div class="xp-bar-label" id="xpBarLabel">XP: 0</div>
+        <div class="xp-bar-bg"><div class="xp-bar-fill" id="xpBarFill"></div></div>
+      </div>
+      <button class="btn-primary" onclick="afterBattle(true)">◉ CONTINUAR</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: DEFEAT -->
+<div id="screen-defeat" class="screen">
+  <div class="screen-inner">
+    <div class="panel panel-result defeat-panel">
+      <div class="result-icon">💀</div>
+      <h2 class="result-title text-danger">DERROTA</h2>
+      <div class="result-subtitle">Você foi eliminado. Parte da sua energia foi perdida.</div>
+      <div class="result-rewards" id="defeatPenalty"></div>
+      <button class="btn-primary" onclick="afterBattle(false)">◉ RESPAWNAR NA BASE</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div id="modal-overlay" class="modal-overlay" onclick="closeModal()">
+  <div id="modal-box" class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3 id="modal-title">TÍTULO</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modal-body" class="modal-body"></div>
+  </div>
+</div>
+
+<!-- LEVEL UP NOTIFICATION -->
+<div id="levelUpNotif" class="level-up-notif hidden">
+  <div class="level-up-content">
+    <div class="level-up-icon">⬆️</div>
+    <div class="level-up-text">NÍVEL ACIMA!</div>
+    <div class="level-up-num" id="levelUpNum">2</div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
